@@ -1,91 +1,39 @@
-# Geographic Analysis API
+# API de Análisis Geográfico
 
-API REST desarrollada en Python con FastAPI que consume la REST Countries API y proporciona endpoints con análisis geográfico de países.
+Una API REST hecha con FastAPI que entrega información sobre países usando datos de la [REST Countries API](https://restcountries.com).
 
-## Requisitos
+## Funcionalidades
 
-- Python 3.8 o superior
-- FastAPI
-- httpx
-- pydantic
-- uvicorn
+- **Vecinos:** Obtén una lista de países que comparten frontera con un país dado, incluyendo sus nombres, capitales, poblaciones, población total fronteriza y cuáles comparten al menos un idioma.
+- **Ruta Terrestre:** Encuentra el camino más corto por tierra entre dos países, si es posible.
+- **Estadísticas Regionales:** Obtén estadísticas de una región, como cuántos países tiene, población total y promedio, idiomas únicos y los 5 países más poblados.
+- **Búsqueda de Países:** Busca países por población, idioma y región.
 
 ## Instalación
 
-1. **Clonar el repositorio**
-   ```bash
-   git clone <url-del-repositorio>
-   cd geographic-analysis-api
-   ```
-
-2. **Instalar dependencias**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Ejecutar la aplicación**
-   ```bash
-   python main.py
-   ```
-
-## Docker (Opcional)
-
 ```bash
-# Construir y ejecutar
-docker build -t geographic-analysis-api .
-docker run -p 8000:8000 geographic-analysis-api
+pip install -r requirements.txt
+uvicorn main:app --reload
 ```
 
 ## Uso
 
-Una vez ejecutada la aplicación, estará disponible en `http://localhost:8000`
+La API estará disponible en `http://localhost:8000`. Puedes ver y probar todos los endpoints en `/docs`.
 
-### Documentación Interactiva
-- **Swagger UI**: `http://localhost:8000/docs`
-- **ReDoc**: `http://localhost:8000/redoc`
+### Ejemplos de Endpoints
 
-### Endpoints Principales
+- `GET /countries/{codigo}/neighbors`
+- `GET /route?from={codigo}&to={codigo}`
+- `GET /regions/{region}/stats`
+- `POST /countries/search`
 
-| Endpoint | Método | Descripción |
-|----------|--------|-------------|
-| `/countries/{code}/neighbors` | GET | Análisis de vecindad de un país |
-| `/route?from={code}&to={code}` | GET | Ruta terrestre más corta entre países |
-| `/regions/{region}/stats` | GET | Estadísticas regionales |
-| `/countries/search` | POST | Búsqueda avanzada con filtros |
-| `/health` | GET | Estado de la API |
+Consulta `/docs` para ver ejemplos de cómo usar cada endpoint.
 
-### Ejemplos Rápidos
+## Docker
+
+Para ejecutar con Docker:
 
 ```bash
-# Vecinos de Chile
-curl http://localhost:8000/countries/CHL/neighbors
-
-# Ruta Chile a Brasil
-curl "http://localhost:8000/route?from=CHL&to=BRA"
-
-# Estadísticas de América
-curl http://localhost:8000/regions/Americas/stats
-
-# Búsqueda de países de habla hispana
-curl -X POST "http://localhost:8000/countries/search" \
-     -H "Content-Type: application/json" \
-     -d '{"languages": ["Spanish"], "region": "Americas"}'
-```
-
-## Estructura del Proyecto
-
-```
-geographic-analysis-api/
-├── main.py              # Aplicación principal FastAPI
-├── requirements.txt     # Dependencias de Python
-├── Dockerfile          # Configuración de Docker
-├── README.md           # Documentación
-└── .gitignore          # Archivos a ignorar en Git
-```
-
-## Desarrollo
-
-```bash
-# Modo desarrollo con recarga automática
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+docker build -t geographic-analysis-api .
+docker run -p 8000:8000 geographic-analysis-api
 ```
